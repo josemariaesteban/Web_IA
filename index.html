@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <title>Carta de presentación - José María Esteban</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+      margin: 0;
+
+      padding: 0;
+
+    }
+
+
+
+    body {
+
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      background: radial-gradient(circle at top left, #1f4f8f 0, #0f172a 35%, #020617 100%);
+
+      color: #0f172a;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: flex-start;
+
+      min-height: 100vh;
+
+      padding: 40px 16px;
+
+    }
+
+
+
+    .page-wrapper {
+
+      max-width: 900px;
+
+      width: 100%;
+
+      position: relative;
+
+    }
+
+
+
+    .background-deco {
+
+      position: absolute;
+
+      inset: -40px;
+
+      pointer-events: none;
+
+      z-index: -1;
+
+    }
+
+
+
+    .background-deco::before,
+
+    .background-deco::after {
+
+      content: "";
+
+      position: absolute;
+
+      border-radius: 999px;
+
+      filter: blur(40px);
+
+      opacity: 0.18;
+
+    }
+
+
+
+    .background-deco::before {
+
+      width: 340px;
+
+      height: 340px;
+
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+
+      top: -60px;
+
+      right: -40px;
+
+    }
+
+
+
+    .background-deco::after {
+
+      width: 280px;
+
+      height: 280px;
+
+      background: linear-gradient(135deg, #22c55e, #a855f7);
+
+      bottom: -40px;
+
+      left: -20px;
+
+    }
+
+
+
+    .card {
+
+      background: #f9fafb;
+
+      border-radius: 24px;
+
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+
+      overflow: hidden;
+
+      border: 1px solid rgba(148, 163, 184, 0.4);
+
+      display: grid;
+
+      grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1.3fr);
+
+    }
+
+
+
+    @media (max-width: 860px) {
+
+      .card {
+
+        grid-template-columns: 1fr;
+
+      }
+
+    }
+
+
+
+    .card-main {
+
+      padding: 32px 32px 28px;
+
+    }
+
+
+
+    .card-aside {
+
+      background: radial-gradient(circle at top, #1d4ed8 0, #020617 55%);
+
+      color: #e5e7eb;
+
+      padding: 28px 24px 24px;
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+
+
+    .card-aside::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: -40px;
+
+      background-image:
+
+        radial-gradient(circle at 10% 20%, rgba(248, 250, 252, 0.18) 0, transparent 55%),
+
+        radial-gradient(circle at 90% 80%, rgba(248, 250, 252, 0.16) 0, transparent 60%);
+
+      opacity: 0.85;
+
+      pointer-events: none;
+
+    }
+
+
+
+    .aside-content {
+
+      position: relative;
+
+      z-index: 1;
+
+    }
+
+
+
+    .profile {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 16px;
+
+      margin-bottom: 18px;
+
+    }
+
+
+
+    .profile-img-wrapper {
+
+      width: 72px;
+
+      height: 72px;
+
+      border-radius: 50%;
+
+      overflow: hidden;
+
+      border: 2px solid rgba(248, 250, 252, 0.7);
+
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.7);
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .profile-img-wrapper img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+    }
+
+
+
+    .profile-name {
+
+      font-size: 1.15rem;
+
+      font-weight: 600;
+
+      line-height: 1.25;
+
+    }
+
+
+
+    .profile-role {
+
+      font-size: 0.85rem;
+
+      color: #cbd5f5;
+
+      margin-top: 2px;
+
+    }
+
+
+
+    .tagline {
+
+      font-size: 0.86rem;
+
+      margin: 8px 0 16px;
+
+      color: #e5e7eb;
+
+    }
+
+
+
+    .aside-section-title {
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.08em;
+
+      font-size: 0.68rem;
+
+      color: #9ca3af;
+
+      margin-top: 12px;
+
+      margin-bottom: 4px;
+
+      font-weight: 500;
+
+    }
+
+
+
+    .contact-list {
+
+      list-style: none;
+
+      font-size: 0.78rem;
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    .contact-list li {
+
+      display: flex;
+
+      align-items: flex-start;
+
+      gap: 8px;
+
+      margin-bottom: 6px;
+
+    }
+
+
+
+    .contact-icon {
+
+      width: 16px;
+
+      height: 16px;
+
+      border-radius: 4px;
+
+      border: 1px solid rgba(156, 163, 175, 0.8);
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      font-size: 0.65rem;
+
+      flex-shrink: 0;
+
+      margin-top: 1px;
+
+    }
+
+
+
+    .skills-list {
+
+      list-style: none;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 6px;
+
+      margin-top: 6px;
+
+    }
+
+
+
+    .skill-pill {
+
+      font-size: 0.7rem;
+
+      padding: 4px 9px;
+
+      border-radius: 999px;
+
+      border: 1px solid rgba(148, 163, 184, 0.6);
+
+      background: rgba(15, 23, 42, 0.4);
+
+      backdrop-filter: blur(6px);
+
+      color: #e5e7eb;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .logo-placeholder {
+
+      margin-top: 18px;
+
+      padding-top: 12px;
+
+      border-top: 1px dashed rgba(148, 163, 184, 0.6);
+
+      font-size: 0.7rem;
+
+      color: #9ca3af;
+
+      text-align: left;
+
+    }
+
+
+
+    .logo-placeholder span {
+
+      display: inline-block;
+
+      padding: 4px 8px;
+
+      border-radius: 999px;
+
+      border: 1px solid rgba(148, 163, 184, 0.7);
+
+      margin-top: 6px;
+
+    }
+
+
+
+    /* Main header */
+
+    .letter-header {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 12px;
+
+      margin-bottom: 20px;
+
+      border-bottom: 1px solid #e5e7eb;
+
+      padding-bottom: 14px;
+
+    }
+
+
+
+    .header-left {
+
+      font-size: 0.85rem;
+
+      color: #4b5563;
+
+    }
+
+
+
+    .header-left strong {
+
+      font-size: 1.1rem;
+
+      color: #111827;
+
+    }
+
+
+
+    .header-right {
+
+      text-align: right;
+
+      font-size: 0.82rem;
+
+      color: #4b5563;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .letter-title {
+
+      font-size: 1.1rem;
+
+      font-weight: 600;
+
+      color: #111827;
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    .letter-body {
+
+      font-size: 0.9rem;
+
+      line-height: 1.7;
+
+      color: #374151;
+
+    }
+
+
+
+    .letter-body p + p {
+
+      margin-top: 10px;
+
+    }
+
+
+
+    .signature {
+
+      margin-top: 20px;
+
+    }
+
+
+
+    .signature-name {
+
+      margin-top: 14px;
+
+      font-weight: 600;
+
+      color: #111827;
+
+    }
+
+
+
+    .signature-role {
+
+      font-size: 0.87rem;
+
+      color: #4b5563;
+
+    }
+
+
+
+    .signature-line {
+
+      margin-top: 6px;
+
+      width: 140px;
+
+      height: 1px;
+
+      background: linear-gradient(to right, #3b82f6, transparent);
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="page-wrapper">
+
+    <div class="background-deco"></div>
+
+
+
+    <div class="card">
+
+      <!-- Columna principal: Carta -->
+
+      <div class="card-main">
+
+        <div class="letter-header">
+
+          <div class="header-left">
+
+            <strong>José María Esteban </strong><br>
+
+            Dirección <br>
+
+            28XXX Población,  Madrid
+
+          </div>
+
+          <div class="header-right">
+
+            Población, a ____ de __________ de 2025
+
+          </div>
+
+        </div>
+
+
+
+        <div class="letter-title">
+
+          Carta de presentación – Área de Sistemas, Cloud y Wintel
+
+        </div>
+
+
+
+        <div class="letter-body">
+
+          <p>
+
+            A la atención de los compañeros del curso:
+
+          </p>
+
+
+
+          <p>
+
+            Mi nombre es <strong>José María Esteban </strong>, Ingeniero Superior Informático por la
+
+            Universidad Rey Juan Carlos, y actualmente desempeño el puesto de
+
+            <strong>Jefe de Proyecto en el Área de Sistemas del CTIC del Congreso de los Diputados</strong>.
+
+            Me gustaría presentar mi candidatura para puestos relacionados con la administración de sistemas,
+
+            la explotación de infraestructuras TIC y las arquitecturas en la nube.
+
+          </p>
+
+
+
+          <p>
+
+            Cuento con una trayectoria sólida en el <strong>Congreso de los Diputados</strong>, donde desde 2008 he
+
+            trabajado en el ámbito de la informática y la explotación de sistemas. Previamente desarrollé mi
+
+            actividad como <strong>consultor freelance</strong> para distintas compañías, así como <strong>Técnico de sistemas</strong>
+
+            y <strong>Auxiliar operador de informática</strong>, lo que me ha permitido conocer de primera mano tanto entornos
+
+            corporativos como proyectos de integración y soporte a cliente.
+
+          </p>
+
+
+
+          <p>
+
+            A lo largo de mi carrera he complementado mi formación con un fuerte enfoque en nuevas tecnologías:
+
+            dispongo de certificaciones oficiales en <strong>Amazon Web Services (AWS)</strong>, competencias en
+
+            <strong>Microsoft Azure</strong>, formación específica en <strong>Big Data con MongoDB</strong> y
+
+            conocimientos en <strong>automatización de sistemas (Puppet)</strong>. Esta combinación de experiencia práctica
+
+            y certificaciones me permite abordar proyectos de modernización de infraestructura, migración a la nube
+
+            y explotación de plataformas de forma segura y eficiente.
+
+          </p>
+
+
+
+          <p>
+
+            Además, he participado en diversos proyectos de investigación, como el desarrollo de una plataforma
+
+            de <strong>monitorización energética masiva distribuida</strong> utilizando tecnología Big Data, una
+
+            <strong>baliza Bluetooth multipropósito</strong> y un sistema de <strong>reconstrucción 3D visual con triangulación</strong>.
+
+            Estas iniciativas refuerzan mi orientación a la innovación y a la búsqueda de soluciones técnicas
+
+            robustas y escalables.
+
+          </p>
+
+
+
+          <p>
+
+            Me considero una persona responsable, metódica y con un alto sentido del servicio, acostumbrado
+
+            a trabajar en entornos críticos y con equipos multidisciplinares. Estoy convencido de que podría aportar
+
+            valor a su organización, contribuyendo a la mejora continua de la infraestructura tecnológica y a la
+
+            optimización de los servicios ofrecidos a usuarios internos y externos.
+
+          </p>
+
+
+
+          <p>
+
+            Agradezco de antemano el tiempo dedicado a la lectura de esta carta y quedo a su disposición para ampliar
+
+            cualquier información en una entrevista personal.
+
+          </p>
+
+
+
+          <div class="signature">
+
+            <p>Atentamente,</p>
+
+            <div class="signature-line"></div>
+
+            <div class="signature-name">José María Esteban </div>
+
+            <div class="signature-role">Ingeniero Superior Informático</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Columna lateral: Perfil, contacto, imagen -->
+
+      <div class="card-aside">
+
+        <div class="aside-content">
+
+          <div class="profile">
+
+            <div class="profile-img-wrapper">
+
+              <!-- Sustituye "foto-perfil.jpg" por la ruta real de tu imagen -->
+
+              <img src="foto-perfil.jpg" alt="Foto de José María Esteban">
+
+            </div>
+
+            <div>
+
+              <div class="profile-name">José María<br>Esteban</div>
+
+              <div class="profile-role">Jefe de Proyecto  Área de Sistemas<br>CTIC – Congreso de los Diputados</div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="tagline">
+
+            Ingeniero Superior Informático especializado en infraestructuras, explotación de sistemas y
+
+            plataformas cloud (AWS / Azure), con sólida experiencia en entornos de alta criticidad.
+
+          </div>
+
+
+
+          <div class="aside-section-title">Contacto</div>
+
+          <ul class="contact-list">
+
+            <li>
+
+              <div class="contact-icon">@</div>
+
+              <div>
+
+                <!-- Escribe aquí tu correo real -->
+
+                <strong>Email:</strong> tu.email@ejemplo.com
+
+              </div>
+
+            </li>
+
+            <li>
+
+              <div class="contact-icon">☏</div>
+
+              <div>
+
+                <!-- Escribe aquí tu teléfono real -->
+
+                <strong>Teléfono:</strong> +34 ___ ___ ___
+
+              </div>
+
+            </li>
+
+            <li>
+
+              <div class="contact-icon">⌂</div>
+
+              <div>
+
+                28937 Población, Madrid<br>
+
+                España
+
+              </div>
+
+            </li>
+
+            <li>
+
+              <div class="contact-icon">in</div>
+
+              <div>
+
+                <!-- Enlace opcional a LinkedIn -->
+
+                <strong>LinkedIn:</strong> linkedin.com/in/tu-perfil
+
+              </div>
+
+            </li>
+
+          </ul>
+
+
+
+          <div class="aside-section-title">Fortalezas clave</div>
+
+          <ul class="skills-list">
+
+            <li class="skill-pill">Administración de sistemas</li>
+
+            <li class="skill-pill">AWS &amp; Azure</li>
+
+            <li class="skill-pill">Big Data / MongoDB</li>
+
+            <li class="skill-pill">Automatización (Puppet)</li>
+
+            <li class="skill-pill">Monitorización y explotación</li>
+
+            <li class="skill-pill">Consultoría técnica</li>
+
+            <li class="skill-pill">Robótica &amp; 3D (I+D)</li>
+
+          </ul>
+
+
+
+          <div class="logo-placeholder">
+
+            Espacio para insertar el logo de la empresa o un sello personal:<br>
+
+            <span>Inserte aquí <strong>logo.png</strong></span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
